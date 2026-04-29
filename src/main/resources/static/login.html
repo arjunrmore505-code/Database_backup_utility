@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>DB Backup Login</title>
+
+  <style>
+
+    body{
+    font-family:Arial;
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#1f4037,#99f2c8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    }
+
+    .container{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    width:360px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    h2{
+    text-align:center;
+    margin-bottom:25px;
+    }
+
+    input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    }
+
+    button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:#1f4037;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    }
+
+    button:hover{
+    background:#14532d;
+    }
+
+    .register{
+    text-align:center;
+    margin-top:15px;
+    cursor:pointer;
+    color:#1f4037;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Database Backup System</h2>
+
+  <input id="email" type="email" placeholder="Enter Gmail">
+
+  <input id="password" type="password" placeholder="Enter Password">
+
+  <button onclick="login()">Login</button>
+
+  <div class="register" onclick="register()">Register</div>
+
+</div>
+
+<script>
+
+  function login(){
+
+  fetch("http://localhost:8080/auth/login",{
+
+  method:"POST",
+  headers:{
+  "Content-Type":"application/json"
+  },
+
+  body:JSON.stringify({
+
+  email:document.getElementById("email").value,
+  password:document.getElementById("password").value
+
+  })
+
+  })
+
+  .then(res=>res.text())
+
+  .then(data=>{
+
+  data=data.trim()
+
+  if(data.includes("@")){
+
+  localStorage.setItem("email",data)
+
+  window.location.href="/student.html"
+
+  }else{
+
+  alert(data)
+
+  }
+
+  })
+
+  }
+
+    function register(){
+
+    fetch("http://localhost:8080/auth/register",{
+
+    method:"POST",
+    headers:{
+    "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+
+    email:document.getElementById("email").value,
+    password:document.getElementById("password").value
+
+    })
+
+    })
+
+    .then(res=>res.text())
+
+    .then(data=>alert(data))
+
+    }
+
+</script>
+
+</body>
+</html>
